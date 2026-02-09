@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Srijana's Glow Journey 🌷</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div id="setup-screen" class="screen">
+            <div class="card center-card">
+                <h1>Welcome Srijana 🎀</h1>
+                <p>Let's start your self-care journey.</p>
+                <label>When do you want to start?</label>
+                <input type="date" id="start-date-input" class="date-picker">
+                <button class="btn-primary" onclick="startJourney()">Begin ✨</button>
+            </div>
+        </div>
+
+        <div id="dashboard-screen" class="screen">
+            <div class="header">
+                <div>
+                    <h2>Hello, Beautiful! 🌸</h2>
+                    <p id="streak-display">Day 1 of your Glow Up</p>
+                </div>
+                <button class="btn-icon" onclick="resetApp()">
+                    <span class="material-icons-round">settings</span>
+                </button>
+            </div>
+
+            <div class="calendar-card">
+                <div class="cal-header">
+                    <button class="nav-btn" onclick="changeMonth(-1)">❮</button>
+                    <h3 id="month-year-display">Month Year</h3>
+                    <button class="nav-btn" onclick="changeMonth(1)">❯</button>
+                </div>
+                
+                <div class="weekdays">
+                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                
+                <div id="calendar-grid" class="calendar-grid">
+                    </div>
+            </div>
+
+            <p class="hint-text">Tap a date to view routine 📅</p>
+        </div>
+
+        <div id="routine-modal" class="modal-overlay">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <div>
+                        <h2 id="modal-date">Date</h2>
+                        <span class="tag">Daily Goals</span>
+                    </div>
+                    <button class="close-btn" onclick="closeModal()">×</button>
+                </div>
+
+                <div class="task-scroller">
+                    <div class="section-title">💧 HYDRATION</div>
+                    <div class="task-item water" onclick="toggleTask(this)">
+                        <div class="check-circle"></div>
+                        <span>Drink 8 Glasses of Water</span>
+                    </div>
+
+                    <div class="section-title">☀️ MORNING (AM)</div>
+                    <div id="am-list"></div>
+
+                    <div class="section-title">🌙 EVENING (PM)</div>
+                    <div id="pm-list"></div>
+                    
+                    <div id="tulip-reward" class="reward-box">
+                        <div class="tulip-anim">🌷</div>
+                        <h3>You are Glowing!</h3>
+                        <p>Routine Complete.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
